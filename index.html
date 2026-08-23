@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CM Command Centre — Government of Tamil Nadu (Concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Base surfaces — deep midnight navy control room */
+    --bg:#08131F;
+    --bg-2:#0A1826;
+    --panel:#0F2334;
+    --panel-2:#12293C;
+    --inset:#0B1D2C;
+    --line:rgba(120,170,205,.14);
+    --line-2:rgba(120,170,205,.24);
+
+    /* Text */
+    --ink:#EAF3FA;
+    --ink-2:#9DB6C9;
+    --ink-3:#6A8299;
+
+    /* Vibrant accent system (used as coding, not decoration) */
+    --cyan:#2FE3D8;      /* primary chrome / data */
+    --cyan-2:#7CF3EC;
+    --gold:#F2C14E;      /* government secondary accent */
+    --coral:#FF5D6C;     /* critical / alerts */
+    --amber:#FFB020;     /* high / warning */
+    --emerald:#2DD4A0;   /* positive / revenue */
+    --violet:#A78BFA;    /* people / workforce */
+    --sky:#4FA8FF;       /* schedule / info */
+    --pink:#FF74C0;      /* sentiment */
+
+    --radius:16px;
+    --radius-sm:11px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    font-family:"Plus Jakarta Sans","Noto Sans Tamil",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(900px 500px at 82% -8%, rgba(47,227,216,.10), transparent 60%),
+      radial-gradient(760px 460px at 8% 4%, rgba(167,139,250,.10), transparent 60%),
+      linear-gradient(180deg,#0A1826 0%, var(--bg) 42%);
+    background-attachment:fixed;
+    min-height:100vh;
+  }
+  /* faint control-room dot grid */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:radial-gradient(rgba(120,170,205,.09) 1px, transparent 1px);
+    background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 70%);
+  }
+  .ta{font-family:"Noto Sans Tamil","Plus Jakarta Sans",sans-serif;}
+  .num{font-family:"Space Grotesk",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+  .grad{background:linear-gradient(120deg,var(--cyan-2),var(--cyan) 55%,#3FB8E8);-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+  .wrap{max-width:1340px;margin:0 auto;padding:0 22px 70px;position:relative;z-index:1;}
+
+  /* ============ MASTHEAD ============ */
+  .masthead{position:relative;z-index:1;
+    background:linear-gradient(180deg,rgba(18,41,60,.9),rgba(9,22,34,.55));
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  .masthead::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--cyan),var(--gold),transparent);opacity:.7;}
+  .mh-inner{max-width:1340px;margin:0 auto;padding:20px 22px 18px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;}
+  .emblem{width:62px;height:62px;flex:0 0 62px;border-radius:16px;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 35%, #15364a, #0a1d2b);
+    border:1px solid rgba(242,193,78,.5);
+    box-shadow:0 0 0 4px rgba(47,227,216,.06), 0 8px 30px -10px rgba(47,227,216,.4);}
+  .emblem svg{width:38px;height:38px}
+  .mh-titles{min-width:250px}
+  .mh-eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .mh-title-ta{font-family:"Noto Sans Tamil",sans-serif;font-weight:700;font-size:23px;line-height:1.2;margin:4px 0 0;color:#F4F9FD}
+  .mh-title-en{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:19px;letter-spacing:-.01em;margin:1px 0 0;color:var(--ink-2)}
+  .mh-meta{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+  .clock{font-family:"Space Grotesk",monospace;font-size:32px;font-weight:600;line-height:1;letter-spacing:.01em;
+    background:linear-gradient(120deg,#EAF3FA,var(--cyan-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .datestr{font-size:12.5px;color:var(--ink-2)}
+  .live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:#BdEee8;
+    background:rgba(47,227,216,.1);border:1px solid rgba(47,227,216,.3);padding:4px 11px;border-radius:999px}
+  .live .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(47,227,216,.6);animation:ping 2s infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,227,216,.5)}70%{box-shadow:0 0 0 7px rgba(47,227,216,0)}100%{box-shadow:0 0 0 0 rgba(47,227,216,0)}}
+  .print-btn{background:transparent;border:1px solid var(--line-2);color:var(--ink-2);font:inherit;font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:9px;cursor:pointer;transition:.15s}
+  .print-btn:hover{border-color:var(--cyan);color:var(--cyan-2);box-shadow:0 0 20px -8px var(--cyan)}
+
+  /* ============ BRIEF-ME STRIP (new signature element) ============ */
+  .brief{margin:20px 0 4px;position:relative;border-radius:var(--radius);padding:1px;
+    background:linear-gradient(120deg,rgba(47,227,216,.5),rgba(242,193,78,.4),rgba(167,139,250,.45));}
+  .brief-in{background:linear-gradient(180deg,#0E2436,#0B1D2C);border-radius:15px;padding:15px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .brief-badge{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:#06222b;background:linear-gradient(120deg,var(--cyan-2),var(--cyan));padding:6px 12px;border-radius:9px;white-space:nowrap;box-shadow:0 6px 20px -8px var(--cyan)}
+  .brief-txt{font-size:14.5px;color:var(--ink);line-height:1.55}
+  .brief-txt b{color:#fff}
+  .brief-txt .hot{color:var(--coral);font-weight:700}
+  .brief-txt .warn{color:var(--amber);font-weight:700}
+  .brief-txt .sep{color:var(--ink-3);margin:0 8px}
+
+  /* ============ STATE PULSE ============ */
+  .pulse{margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    background:var(--inset);border:1px solid var(--line);border-radius:var(--radius);padding:11px 15px}
+  .pulse-label{font-family:"Bricolage Grotesque",sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-right:2px}
+  .lozenge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:12px}
+  .lozenge .st{width:9px;height:9px;border-radius:50%}
+  .st.g{background:var(--emerald);box-shadow:0 0 10px 0 rgba(45,212,160,.7)}
+  .st.a{background:var(--amber);box-shadow:0 0 10px 0 rgba(255,176,32,.7)}
+  .st.r{background:var(--coral);box-shadow:0 0 10px 0 rgba(255,93,108,.8)}
+  .lozenge .lz-k{color:var(--ink-3)} .lozenge .lz-v{color:var(--ink);font-weight:600}
+
+  /* ============ Section scaffolding ============ */
+  .section{margin-top:28px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .sec-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em;color:var(--ink);display:flex;align-items:baseline;gap:10px}
+  .sec-title .ta{font-family:"Noto Sans Tamil",sans-serif;font-size:15px;color:var(--ink-3);font-weight:500}
+  .sec-note{margin-left:auto;font-size:12px;color:var(--ink-3)}
+  .sec-note b{color:var(--coral)}
+
+  /* ============ RED FLAGS (HERO) ============ */
+  .flag-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+  .flag{position:relative;background:linear-gradient(180deg,var(--panel),var(--inset));
+    border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;
+    display:flex;flex-direction:column;min-height:198px;overflow:hidden;transition:.18s}
+  .flag::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--sev)}
+  .flag::after{content:"";position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;
+    background:var(--sev);opacity:.12;filter:blur(24px)}
+  .flag[data-sev="crit"]{--sev:var(--coral)}
+  .flag[data-sev="high"]{--sev:var(--amber)}
+  .flag[data-sev="watch"]{--sev:var(--gold)}
+  .flag:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 16px 40px -20px rgba(0,0,0,.7)}
+  .flag-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;position:relative;z-index:1}
+  .sev-tag{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:6px;color:#0a1520}
+  .flag[data-sev="crit"] .sev-tag{background:var(--coral)}
+  .flag[data-sev="high"] .sev-tag{background:var(--amber)}
+  .flag[data-sev="watch"] .sev-tag{background:var(--gold)}
+  .flag-dept{margin-left:auto;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+  .flag h3{margin:0 0 6px;font-size:15.5px;line-height:1.3;font-weight:700;color:#fff;position:relative;z-index:1}
+  .flag p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.45;position:relative;z-index:1}
+  .flag-foot{margin-top:auto;padding-top:12px;display:flex;align-items:flex-end;gap:8px;border-top:1px solid var(--line);position:relative;z-index:1}
+  .flag-metric{font-family:"Space Grotesk",monospace;font-size:24px;font-weight:600;line-height:1;color:var(--sev)}
+  .flag-metric .u{font-size:11px;color:var(--ink-3);font-weight:500;margin-left:3px}
+  .flag-owner{margin-left:auto;font-size:11px;color:var(--ink-3);text-align:right}
+  .flag-owner b{color:var(--ink-2);font-weight:600;display:block}
+
+  /* ============ Cards ============ */
+  .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;margin-top:28px;align-items:start}
+  .col{display:flex;flex-direction:column;gap:22px}
+  .card{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:var(--radius);}
+  .card::after{content:"";position:absolute;top:-55px;right:-40px;width:200px;height:150px;border-radius:50%;background:var(--au,transparent);opacity:.16;filter:blur(48px);pointer-events:none;z-index:0}
+  .card>.card-pad{position:relative;z-index:1}
+  /* per-section tinted backgrounds */
+  .card.t-cyan{background:linear-gradient(160deg,rgba(47,227,216,.13),var(--bg-2) 58%);border-color:rgba(47,227,216,.22);--au:var(--cyan)}
+  .card.t-emerald{background:linear-gradient(160deg,rgba(45,212,160,.13),var(--bg-2) 58%);border-color:rgba(45,212,160,.22);--au:var(--emerald)}
+  .card.t-gold{background:linear-gradient(160deg,rgba(242,193,78,.12),var(--bg-2) 58%);border-color:rgba(242,193,78,.24);--au:var(--gold)}
+  .card.t-sky{background:linear-gradient(160deg,rgba(79,168,255,.14),var(--bg-2) 58%);border-color:rgba(79,168,255,.22);--au:var(--sky)}
+  .card.t-violet{background:linear-gradient(160deg,rgba(167,139,250,.15),var(--bg-2) 58%);border-color:rgba(167,139,250,.24);--au:var(--violet)}
+  .card.t-pink{background:linear-gradient(160deg,rgba(255,116,192,.13),var(--bg-2) 58%);border-color:rgba(255,116,192,.22);--au:var(--pink)}
+  .card-pad{padding:17px 19px 19px}
+  .card-title{display:flex;align-items:baseline;gap:10px;margin:0}
+  .card-title h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:15.5px;margin:0;color:var(--ink)}
+  .card-title .ta{font-size:12.5px;color:var(--ink-3)}
+  .card-title .accent{width:8px;height:8px;border-radius:3px;flex:0 0 8px}
+  .card-title .aside{margin-left:auto;font-size:11px;color:var(--ink-3)}
+  .card-hr{height:1px;background:var(--line);margin:13px -19px 15px}
+
+  /* KPI tiles */
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  .kpi{position:relative;background:var(--inset);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;overflow:hidden}
+  .kpi.k-cyan{background:linear-gradient(150deg,rgba(47,227,216,.11),var(--inset) 62%);border-color:rgba(47,227,216,.2)}
+  .kpi.k-sky{background:linear-gradient(150deg,rgba(79,168,255,.12),var(--inset) 62%);border-color:rgba(79,168,255,.2)}
+  .kpi.k-gold{background:linear-gradient(150deg,rgba(242,193,78,.1),var(--inset) 62%);border-color:rgba(242,193,78,.2)}
+  .kpi.k-violet{background:linear-gradient(150deg,rgba(167,139,250,.13),var(--inset) 62%);border-color:rgba(167,139,250,.2)}
+  .kpi.k-emerald{background:linear-gradient(150deg,rgba(45,212,160,.11),var(--inset) 62%);border-color:rgba(45,212,160,.2)}
+  .kpi.k-pink{background:linear-gradient(150deg,rgba(255,116,192,.11),var(--inset) 62%);border-color:rgba(255,116,192,.2)}
+  .kpi .k-top{display:flex;align-items:center;gap:8px}
+  .kpi .k-ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:0 0 28px}
+  .kpi .k-ic svg{width:15px;height:15px}
+  .kpi .k-lab{font-size:11px;color:var(--ink-2);font-weight:500;letter-spacing:.01em}
+  .kpi .k-val{font-family:"Space Grotesk",monospace;font-size:29px;font-weight:600;line-height:1.02;margin-top:11px;color:#fff}
+  .kpi .k-val small{font-size:12px;color:var(--ink-3);font-weight:500;margin-left:3px}
+  .kpi .k-sub{font-size:11px;color:var(--ink-3);margin-top:7px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .spark{position:absolute;right:12px;bottom:12px;opacity:.9}
+  .delta{display:inline-flex;align-items:center;gap:3px;font-family:"Space Grotesk",monospace;font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px}
+  .delta.up{color:var(--emerald);background:rgba(45,212,160,.12)}
+  .delta.down{color:var(--coral);background:rgba(255,93,108,.12)}
+  .delta.flat{color:var(--ink-2);background:rgba(255,255,255,.04)}
+  .chip{font-size:10.5px;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink-2)}
+  .ic-cyan{background:rgba(47,227,216,.14);color:var(--cyan)}
+  .ic-violet{background:rgba(167,139,250,.16);color:var(--violet)}
+  .ic-gold{background:rgba(242,193,78,.16);color:var(--gold)}
+  .ic-sky{background:rgba(79,168,255,.16);color:var(--sky)}
+  .ic-emerald{background:rgba(45,212,160,.16);color:var(--emerald)}
+  .ic-pink{background:rgba(255,116,192,.16);color:var(--pink)}
+
+  /* Revenue bars */
+  .rev-row{display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:13px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .rev-row:last-child{border-bottom:0}
+  .rev-name{font-size:12.5px;color:var(--ink)}
+  .rev-name .ta{display:block;font-size:10px;color:var(--ink-3)}
+  .rev-track{height:16px;background:var(--inset);border-radius:8px;position:relative;overflow:hidden;border:1px solid var(--line)}
+  .rev-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--emerald),var(--cyan));box-shadow:0 0 16px -3px rgba(47,227,216,.6)}
+  .rev-target{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+  .rev-val{font-family:"Space Grotesk",monospace;font-size:14px;font-weight:600;text-align:right;color:#fff}
+  .rev-val small{display:block;font-size:10px;color:var(--ink-3);font-weight:500}
+  .rev-legend{display:flex;gap:16px;font-size:10.5px;color:var(--ink-3);margin-top:13px;align-items:center;flex-wrap:wrap}
+  .rev-legend .sw{display:inline-block;width:14px;height:8px;border-radius:3px;vertical-align:middle;margin-right:5px;background:linear-gradient(90deg,var(--emerald),var(--cyan))}
+  .rev-legend .tk{display:inline-block;width:2px;height:12px;background:var(--gold);vertical-align:middle;margin-right:5px}
+  .rev-legend b{color:var(--cyan-2)}
+
+  /* Timeline */
+  .tl{position:relative;padding-left:20px;margin-top:4px}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--sky),transparent)}
+  .tl-item{position:relative;padding:0 0 16px 15px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-16px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--panel);border:2px solid var(--sky)}
+  .tl-item.now::before{background:var(--coral);border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,93,108,.2)}
+  .tl-time{font-family:"Space Grotesk",monospace;font-size:12px;color:var(--sky);font-weight:600}
+  .tl-item.now .tl-time{color:var(--coral)}
+  .tl-title{font-size:13px;font-weight:600;color:var(--ink);margin:1px 0 2px}
+  .tl-meta{font-size:11.5px;color:var(--ink-3)}
+  .tl-meta .tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:6px;background:rgba(79,168,255,.15);color:var(--sky);margin-left:6px}
+  .tl-item.now .tl-meta .tag{background:var(--coral);color:#0a1520;font-weight:700}
+
+  /* Tables (secretaries / ministers / workforce) */
+  .tbl{width:100%;border-collapse:collapse;margin-top:4px}
+  .tbl th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:600;padding:0 9px 9px;border-bottom:1px solid var(--line-2)}
+  .tbl td{padding:10px 9px;border-bottom:1px solid var(--line);font-size:12.5px;vertical-align:middle}
+  .tbl tr:last-child td{border-bottom:0}
+  .t-dept{color:var(--ink-2)} .t-dept .ta{display:block;font-size:10px;color:var(--ink-3)}
+  .t-name{font-weight:600;color:var(--ink)} .t-name small{display:block;font-weight:400;font-size:10.5px;color:var(--ink-3)}
+  .status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600}
+  .status .d{width:8px;height:8px;border-radius:50%}
+  .status.green{color:var(--emerald)} .status.green .d{background:var(--emerald);box-shadow:0 0 8px var(--emerald)}
+  .status.amber{color:var(--amber)} .status.amber .d{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+  .status.red{color:var(--coral)} .status.red .d{background:var(--coral);box-shadow:0 0 8px var(--coral)}
+  .pend{font-family:"Space Grotesk",monospace;font-size:13px;text-align:right;color:var(--ink);font-weight:600}
+  .pend.hot{color:var(--coral)}
+
+  /* Important sections */
+  .links{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+  .link{display:flex;gap:11px;align-items:flex-start;background:var(--inset);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;text-decoration:none;color:inherit;transition:.16s}
+  .link:hover{border-color:var(--line-2);transform:translateY(-2px);background:var(--panel-2)}
+  .link .li-ic{width:32px;height:32px;flex:0 0 32px;border-radius:9px;display:grid;place-items:center;margin-top:1px}
+  .link .li-ic svg{width:16px;height:16px}
+  .link h4{margin:0;font-size:12.5px;font-weight:600;color:var(--ink)}
+  .link p{margin:2px 0 0;font-size:11px;color:var(--ink-3);line-height:1.35}
+  .link .badge{margin-left:auto;font-family:"Space Grotesk",monospace;font-size:11px;font-weight:600;color:var(--coral);background:rgba(255,93,108,.13);padding:2px 8px;border-radius:6px;align-self:flex-start}
+
+  /* Workforce */
+  .wf-tbl{width:100%;border-collapse:collapse;margin-top:4px}
+  .wf-tbl th{text-align:right;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600;padding:0 11px 10px;border-bottom:1px solid var(--line-2)}
+  .wf-tbl th:first-child{text-align:left}
+  .wf-tbl td{padding:11px;border-bottom:1px solid var(--line);font-size:12.5px}
+  .wf-tbl tr:last-child td{border-bottom:0}
+  .wf-dept{color:#fff;font-weight:600;display:flex;align-items:center;gap:10px}
+  .wf-dept .ta{display:block;font-size:10px;color:var(--ink-3);font-weight:400}
+  .wf-ic{width:28px;height:28px;flex:0 0 28px;border-radius:8px;display:grid;place-items:center;background:rgba(167,139,250,.14);color:var(--violet)}
+  .wf-ic svg{width:15px;height:15px}
+  .wf-num{font-family:"Space Grotesk",monospace;text-align:right;color:var(--ink);font-weight:500}
+  .wf-vac .vbar{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+  .wf-vac .track{width:56px;height:7px;background:var(--inset);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .wf-vac .fill{height:100%;background:var(--amber)}
+  .wf-vac .fill.hot{background:var(--coral)}
+  .wf-vac .fill.low{background:var(--emerald)}
+  .wf-vac .pct{font-family:"Space Grotesk",monospace;font-size:11.5px;color:var(--ink-2);width:38px;text-align:right}
+  .wf-ret{font-family:"Space Grotesk",monospace;text-align:right;font-weight:600;color:var(--ink)}
+  .wf-ret .fdot{color:var(--coral)}
+  .wf-ret small{font-weight:400;color:var(--ink-3);font-size:10px}
+  .wf-ret .wf-tag{font-family:"Plus Jakarta Sans",sans-serif;background:rgba(255,93,108,.14);color:var(--coral);font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:5px;margin-left:6px}
+  .wf-foot{display:flex;gap:18px;flex-wrap:wrap;margin-top:13px;font-size:11px;color:var(--ink-3);align-items:center}
+  .wf-foot b{color:var(--cyan-2)}
+
+  /* Footer */
+  .foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--line-2);display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3)}
+  .foot .confidential{display:inline-flex;gap:7px;align-items:center;color:var(--coral);font-weight:700;letter-spacing:.02em}
+  .foot .confidential svg{width:14px;height:14px}
+  .foot .demo{background:rgba(242,193,78,.14);color:var(--gold);padding:2px 10px;border-radius:6px;font-weight:700}
+  .foot .spacer{margin-left:auto}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(10px);animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.04s}.d2{animation-delay:.1s}.d3{animation-delay:.16s}.d4{animation-delay:.22s}.d5{animation-delay:.28s}
+  @media (prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}.live .dot{animation:none}html{scroll-behavior:auto}}
+
+  /* Responsive */
+  @media (max-width:1080px){.grid{grid-template-columns:1fr}.flag-rail{grid-template-columns:repeat(2,1fr)}.mh-meta{margin-left:0}}
+  @media (max-width:620px){.flag-rail{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.links{grid-template-columns:1fr}.rev-row{grid-template-columns:100px 1fr 78px}.clock{font-size:26px}.mh-title-ta{font-size:20px}}
+
+  @media print{
+    body{background:#fff;color:#111}
+    body::before{display:none}
+    .card,.flag,.kpi,.pulse,.brief-in{background:#fff!important;border-color:#ccc!important}
+    .grad,.clock,.k-val,.flag-metric,.rev-val,.mh-title-ta,.mh-title-en{color:#111!important;-webkit-text-fill-color:#111}
+    .print-btn,.live{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead">
+  <div class="mh-inner">
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <g stroke="#F2C14E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 6 L30 15 H18 Z"/><path d="M19 15 h10 v4 h-10 z"/>
+          <path d="M17 19 h14 v5 h-14 z"/><path d="M15 24 h18 v6 h-18 z"/>
+          <path d="M13 30 h22 v8 h-22 z"/><path d="M20 38 v-5 h8 v5"/>
+        </g><circle cx="24" cy="10" r="1.4" fill="#2FE3D8"/>
+      </svg>
+    </div>
+    <div class="mh-titles">
+      <div class="mh-eyebrow">தமிழ்நாடு அரசு · Government of Tamil Nadu</div>
+      <div class="mh-title-ta">முதலமைச்சர் — கட்டளை மையம்</div>
+      <div class="mh-title-en">Chief Minister · Command Centre</div>
+    </div>
+    <div class="mh-meta">
+      <div class="clock" id="clock">06:42</div>
+      <div class="datestr"><span id="date-en">Saturday, 8 August 2026</span> · <span class="ta" id="date-ta">சனிக்கிழமை</span></div>
+      <div class="live"><span class="dot"></span> Live · synced <span id="synced">4 min ago</span></div>
+      <button class="print-btn" onclick="window.print()">Print / Export</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ BRIEF-ME STRIP ============ -->
+  <div class="brief reveal d1">
+    <div class="brief-in">
+      <span class="brief-badge">Your 30-sec brief</span>
+      <div class="brief-txt">
+        <b id="greet">Good morning.</b> <span class="hot">2 critical flags</span> — Cauvery storage &amp; Coimbatore dengue.<span class="sep">·</span><b>6 files</b> await your approval.<span class="sep">·</span>Treasury <span class="warn">on watch</span>.<span class="sep">·</span>1 public flashpoint building in Madurai.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STATE PULSE ============ -->
+  <div class="pulse reveal d1" role="status" aria-label="State posture at a glance">
+    <span class="pulse-label">State pulse</span>
+    <span class="lozenge"><span class="st g"></span><span class="lz-k">Law &amp; order</span><span class="lz-v">Stable</span></span>
+    <span class="lozenge"><span class="st a"></span><span class="lz-k">Weather</span><span class="lz-v">Rain alert · 3 dists</span></span>
+    <span class="lozenge"><span class="st g"></span><span class="lz-k">Power grid</span><span class="lz-v">Normal</span></span>
+    <span class="lozenge"><span class="st a"></span><span class="lz-k">Treasury</span><span class="lz-v">Watch</span></span>
+    <span class="lozenge"><span class="st r"></span><span class="lz-k">Sentiment</span><span class="lz-v">1 flashpoint</span></span>
+    <span class="lozenge"><span class="st g"></span><span class="lz-k">Health</span><span class="lz-v">No outbreak</span></span>
+  </div>
+
+  <!-- ============ RED FLAGS (HERO) ============ -->
+  <section class="section reveal d2" aria-labelledby="flags-h">
+    <div class="sec-head">
+      <div class="sec-title" id="flags-h">Red flags <span class="ta">சிவப்புக் கொடிகள்</span></div>
+      <div class="sec-note"><b>2 critical</b> · 1 high · 1 watch — sorted by urgency</div>
+    </div>
+    <div class="flag-rail">
+      <article class="flag" data-sev="crit">
+        <div class="flag-top"><span class="sev-tag">Critical</span><span class="flag-dept">Water Resources</span></div>
+        <h3>Cauvery inflow below Mettur threshold</h3>
+        <p>Storage at 43% vs 61% same day last year. Delta ryots' meeting called for tomorrow.</p>
+        <div class="flag-foot"><span class="flag-metric">43<span class="u">% full</span></span><span class="flag-owner">Owner<b>Secy, WRD</b></span></div>
+      </article>
+      <article class="flag" data-sev="crit">
+        <div class="flag-top"><span class="sev-tag">Critical</span><span class="flag-dept">Health &amp; FW</span></div>
+        <h3>Dengue rising — Coimbatore &amp; Tiruppur</h3>
+        <p>218 new cases this week, up 34%. Fever camps requested in 9 urban wards.</p>
+        <div class="flag-foot"><span class="flag-metric">+34<span class="u">% w-o-w</span></span><span class="flag-owner">Owner<b>Secy, Health</b></span></div>
+      </article>
+      <article class="flag" data-sev="high">
+        <div class="flag-top"><span class="sev-tag">High</span><span class="flag-dept">Highways</span></div>
+        <h3>NH-44 landslip near Krishnagiri</h3>
+        <p>1 lane blocked; freight backlog building since 22:00. Clearance ETA 14:00.</p>
+        <div class="flag-foot"><span class="flag-metric">7<span class="u">hr est.</span></span><span class="flag-owner">Owner<b>Secy, Highways</b></span></div>
+      </article>
+      <article class="flag" data-sev="watch">
+        <div class="flag-top"><span class="sev-tag">Watch</span><span class="flag-dept">Sentiment</span></div>
+        <h3>Bus fare petition trending in Madurai</h3>
+        <p>Crossed 40k signatures overnight; media pickup rising. No agitation yet.</p>
+        <div class="flag-foot"><span class="flag-metric">40k<span class="u">signs</span></span><span class="flag-owner">Owner<b>Secy, Transport</b></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ MAIN GRID ============ -->
+  <div class="grid">
+    <div class="col">
+
+      <!-- KPI STRIP -->
+      <section class="card t-cyan reveal d3">
+        <div class="card-pad">
+          <div class="card-title"><span class="accent" style="background:var(--cyan)"></span><h2>State at a glance</h2><span class="ta">ஒரு பார்வையில்</span><span class="aside">as on today</span></div>
+          <div class="card-hr"></div>
+          <div class="kpis">
+            <div class="kpi k-cyan">
+              <div class="k-top"><span class="k-ic ic-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M5 12l3 8h8l3-8M8 12V6a4 4 0 0 1 8 0v6"/></svg></span><span class="k-lab">TASMAC outlets</span></div>
+              <div class="k-val">4,829 <small>live</small></div>
+              <div class="k-sub"><span class="delta down">▼ 12 closed 7d</span><span class="chip">83 elite bars</span></div>
+              <svg class="spark" width="52" height="20" viewBox="0 0 52 20" fill="none"><polyline points="0,7 10,6 20,9 30,8 40,12 52,14" stroke="#2FE3D8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <div class="kpi k-sky">
+              <div class="k-top"><span class="k-ic ic-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg></span><span class="k-lab">Schools</span></div>
+              <div class="k-val">58,912</div>
+              <div class="k-sub"><span class="chip">Govt 37.4k</span><span class="chip">Aided 8.2k</span><span class="chip">Pvt 13.3k</span></div>
+            </div>
+            <div class="kpi k-gold">
+              <div class="k-top"><span class="k-ic ic-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg></span><span class="k-lab">MLAs (seats)</span></div>
+              <div class="k-val">234</div>
+              <div class="k-sub"><span class="chip">2 vacant</span><span class="chip">Byelection due</span></div>
+            </div>
+            <div class="kpi k-violet">
+              <div class="k-top"><span class="k-ic ic-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 10 0v2M16 3.5a3 3 0 0 1 0 7M22 21v-2a5 5 0 0 0-4-4.9"/></svg></span><span class="k-lab">Council of Ministers</span></div>
+              <div class="k-val">34</div>
+              <div class="k-sub"><span class="chip">Cabinet 28</span><span class="chip">MoS 6</span></div>
+            </div>
+            <div class="kpi k-emerald">
+              <div class="k-top"><span class="k-ic ic-emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10M12 2v10l7 3"/></svg></span><span class="k-lab">Districts</span></div>
+              <div class="k-val">38</div>
+              <div class="k-sub"><span class="delta flat">— no change</span></div>
+            </div>
+            <div class="kpi k-pink">
+              <div class="k-top"><span class="k-ic ic-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="k-lab">CM Cell petitions</span></div>
+              <div class="k-val">1,204 <small>open</small></div>
+              <div class="k-sub"><span class="delta up">▲ 96% cleared &lt;30d</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REVENUE -->
+      <section class="card t-emerald reveal d3">
+        <div class="card-pad">
+          <div class="card-title"><span class="accent" style="background:var(--emerald)"></span><h2>Department-wise revenue</h2><span class="ta">துறைவாரி வருவாய்</span><span class="aside">₹ crore · MTD</span></div>
+          <div class="card-hr"></div>
+          <div class="rev-row"><div class="rev-name">Commercial Taxes (GST)<span class="ta">வணிக வரி</span></div><div class="rev-track"><div class="rev-fill" style="width:92%"></div><div class="rev-target" style="left:96%"></div></div><div class="rev-val">12,480<small>92% of target</small></div></div>
+          <div class="rev-row"><div class="rev-name">State Excise (TASMAC)<span class="ta">மதுவிலக்கு</span></div><div class="rev-track"><div class="rev-fill" style="width:88%"></div><div class="rev-target" style="left:90%"></div></div><div class="rev-val">4,120<small>88% of target</small></div></div>
+          <div class="rev-row"><div class="rev-name">Registration &amp; Stamps<span class="ta">பதிவுத்துறை</span></div><div class="rev-track"><div class="rev-fill" style="width:74%"></div><div class="rev-target" style="left:83%"></div></div><div class="rev-val">3,050<small>74% of target</small></div></div>
+          <div class="rev-row"><div class="rev-name">Motor Vehicles Tax<span class="ta">போக்குவரத்து</span></div><div class="rev-track"><div class="rev-fill" style="width:81%"></div><div class="rev-target" style="left:85%"></div></div><div class="rev-val">1,690<small>81% of target</small></div></div>
+          <div class="rev-row"><div class="rev-name">Mines &amp; Minerals<span class="ta">சுரங்கம்</span></div><div class="rev-track"><div class="rev-fill" style="width:63%"></div><div class="rev-target" style="left:78%"></div></div><div class="rev-val">640<small>63% of target</small></div></div>
+          <div class="rev-legend"><span><span class="sw"></span>Collected (MTD)</span><span><span class="tk"></span>Pro-rated target</span><span style="margin-left:auto;color:var(--ink-2)">Total MTD <b class="num">₹21,980 cr</b> · 86% of month target</span></div>
+        </div>
+      </section>
+
+      <!-- SECRETARIES -->
+      <section class="card t-gold reveal d4">
+        <div class="card-pad">
+          <div class="card-title"><span class="accent" style="background:var(--gold)"></span><h2>Secretaries reporting to CM</h2><span class="ta">செயலாளர்கள்</span><span class="aside">status &amp; pending files</span></div>
+          <div class="card-hr"></div>
+          <table class="tbl">
+            <thead><tr><th>Department</th><th>Secretary</th><th>Availability</th><th style="text-align:right">Files</th></tr></thead>
+            <tbody>
+              <tr><td class="t-dept">Chief Secretary<span class="ta">தலைமைச் செயலாளர்</span></td><td class="t-name">[Officer name]<small>IAS · in office</small></td><td><span class="status green"><span class="d"></span>Available</span></td><td class="pend">6</td></tr>
+              <tr><td class="t-dept">Finance<span class="ta">நிதித் துறை</span></td><td class="t-name">[Officer name]<small>IAS · at Secretariat</small></td><td><span class="status green"><span class="d"></span>Available</span></td><td class="pend hot">14</td></tr>
+              <tr><td class="t-dept">Home &amp; Police<span class="ta">உள்துறை</span></td><td class="t-name">[Officer name]<small>IAS · field visit</small></td><td><span class="status amber"><span class="d"></span>On tour</span></td><td class="pend">3</td></tr>
+              <tr><td class="t-dept">Health &amp; FW<span class="ta">சுகாதாரம்</span></td><td class="t-name">[Officer name]<small>IAS · Coimbatore</small></td><td><span class="status red"><span class="d"></span>Dengue review</span></td><td class="pend">9</td></tr>
+              <tr><td class="t-dept">Water Resources<span class="ta">நீர்வளம்</span></td><td class="t-name">[Officer name]<small>IAS · Mettur</small></td><td><span class="status amber"><span class="d"></span>On tour</span></td><td class="pend hot">11</td></tr>
+              <tr><td class="t-dept">School Education<span class="ta">பள்ளிக் கல்வி</span></td><td class="t-name">[Officer name]<small>IAS · in office</small></td><td><span class="status green"><span class="d"></span>Available</span></td><td class="pend">5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <!-- SCHEDULE -->
+      <section class="card t-sky reveal d3">
+        <div class="card-pad">
+          <div class="card-title"><span class="accent" style="background:var(--sky)"></span><h2>Today's schedule</h2><span class="ta">இன்றைய அட்டவணை</span></div>
+          <div class="card-hr"></div>
+          <div class="tl">
+            <div class="tl-item now"><div class="tl-time">07:00</div><div class="tl-title">Morning brief &amp; file clearance</div><div class="tl-meta">CM Office · with Chief Secretary <span class="tag">Now</span></div></div>
+            <div class="tl-item"><div class="tl-time">09:30</div><div class="tl-title">Cabinet sub-committee — Cauvery</div><div class="tl-meta">Secretariat · 5 ministers</div></div>
+            <div class="tl-item"><div class="tl-time">11:15</div><div class="tl-title">Video review — collectors</div><div class="tl-meta">Rain-hit districts (3) <span class="tag">Priority</span></div></div>
+            <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-title">Delegation — Industrialists' Forum</div><div class="tl-meta">MoU signing · ₹1,200 cr</div></div>
+            <div class="tl-item"><div class="tl-time">16:30</div><div class="tl-title">Scheme launch — Illam Thedi Kalvi</div><div class="tl-meta">Salem · public event</div></div>
+            <div class="tl-item"><div class="tl-time">18:45</div><div class="tl-title">One-on-one — Finance Secretary</div><div class="tl-meta">Pre-budget note</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMPORTANT SECTIONS -->
+      <section class="card t-violet reveal d4">
+        <div class="card-pad">
+          <div class="card-title"><span class="accent" style="background:var(--violet)"></span><h2>Important sections</h2><span class="ta">முக்கியப் பிரிவுகள்</span></div>
+          <div class="card-hr"></div>
+          <div class="links">
+            <a class="link" href="#"><span class="li-ic ic-emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h8V3H3zM13 21h8v-8h-8zM13 3v6h8V3zM3 21h8v-6H3z"/></svg></span><div><h4>Scheme progress</h4><p>Flagship welfare · KPIs</p></div><span class="badge">3 lag</span></a>
+            <a class="link" href="#"><span class="li-ic ic-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5z"/></svg></span><div><h4>Law &amp; order</h4><p>District risk map</p></div></a>
+            <a class="link" href="#"><span class="li-ic ic-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 8v9M19 8v9M3 21h18"/></svg></span><div><h4>Treasury &amp; funds</h4><p>Cash position</p></div><span class="badge">Watch</span></a>
+            <a class="link" href="#"><span class="li-ic ic-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14 6-4 4 2 6-5M4 19h16"/></svg></span><div><h4>Projects &amp; MoUs</h4><p>Investment pipeline</p></div></a>
+            <a class="link" href="#"><span class="li-ic ic-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><h4>CM Cell grievances</h4><p>Citizen petitions · SLA</p></div><span class="badge">1.2k</span></a>
+            <a class="link" href="#"><span class="li-ic ic-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15a4 4 0 0 0 4 4h9a5 5 0 0 0 1-9.9A6 6 0 0 0 5 8a4 4 0 0 0-2 7z"/></svg></span><div><h4>Weather &amp; disaster</h4><p>Alerts · relief</p></div><span class="badge">3</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MINISTERS -->
+      <section class="card t-pink reveal d5">
+        <div class="card-pad">
+          <div class="card-title"><span class="accent" style="background:var(--pink)"></span><h2>Ministers on today's agenda</h2><span class="ta">அமைச்சர்கள்</span></div>
+          <div class="card-hr"></div>
+          <table class="tbl">
+            <tbody>
+              <tr><td class="t-name">Min. — Water Resources <small>Cauvery sub-committee 09:30</small></td><td style="text-align:right"><span class="status green"><span class="d"></span>Present</span></td></tr>
+              <tr><td class="t-name">Min. — Health <small>Coimbatore · dengue review</small></td><td style="text-align:right"><span class="status amber"><span class="d"></span>Remote</span></td></tr>
+              <tr><td class="t-name">Min. — Finance <small>Pre-budget note · evening</small></td><td style="text-align:right"><span class="status green"><span class="d"></span>Present</span></td></tr>
+              <tr><td class="t-name">Min. — Industries <small>MoU signing 13:00</small></td><td style="text-align:right"><span class="status green"><span class="d"></span>Present</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ WORKFORCE & RETIREMENTS ============ -->
+  <section class="section card t-violet reveal d5" style="margin-top:28px">
+    <div class="card-pad">
+      <div class="card-title"><span class="accent" style="background:var(--violet)"></span><h2>Department workforce &amp; retirements</h2><span class="ta">பணியாளர் &amp; ஓய்வு</span><span class="aside">headcount · vacancies · retiring within 12 months</span></div>
+      <div class="card-hr"></div>
+      <table class="wf-tbl">
+        <thead><tr><th>Department</th><th>Sanctioned</th><th>In position</th><th>Vacancy</th><th>Retiring &lt; 12 mo</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="wf-dept"><span class="wf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg></span><span>Government school teachers<span class="ta">பள்ளி ஆசிரியர்கள்</span></span></div></td>
+            <td class="wf-num">3,42,000</td><td class="wf-num">3,05,600</td>
+            <td class="wf-vac"><span class="vbar"><span class="track"><span class="fill" style="width:64%"></span></span><span class="pct">10.6%</span></span></td>
+            <td class="wf-ret"><span class="fdot">●</span> 9,240 <small>2.7%</small><span class="wf-tag">plan drive</span></td>
+          </tr>
+          <tr>
+            <td><div class="wf-dept"><span class="wf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5z"/></svg></span><span>Police (all ranks)<span class="ta">காவல் துறை</span></span></div></td>
+            <td class="wf-num">1,28,500</td><td class="wf-num">1,10,900</td>
+            <td class="wf-vac"><span class="vbar"><span class="track"><span class="fill hot" style="width:82%"></span></span><span class="pct">13.7%</span></span></td>
+            <td class="wf-ret"><span class="fdot">●</span> 5,180 <small>4.0%</small><span class="wf-tag">plan drive</span></td>
+          </tr>
+          <tr>
+            <td><div class="wf-dept"><span class="wf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg></span><span>Revenue &amp; Disaster Mgmt<span class="ta">வருவாய்த் துறை</span></span></div></td>
+            <td class="wf-num">62,300</td><td class="wf-num">55,100</td>
+            <td class="wf-vac"><span class="vbar"><span class="track"><span class="fill" style="width:55%"></span></span><span class="pct">11.6%</span></span></td>
+            <td class="wf-ret">3,410 <small>6.2%</small></td>
+          </tr>
+          <tr>
+            <td><div class="wf-dept"><span class="wf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v8m-4-4h8M4 4h16v16H4z"/></svg></span><span>Health &amp; Family Welfare<span class="ta">சுகாதாரத் துறை</span></span></div></td>
+            <td class="wf-num">89,700</td><td class="wf-num">78,050</td>
+            <td class="wf-vac"><span class="vbar"><span class="track"><span class="fill" style="width:78%"></span></span><span class="pct">13.0%</span></span></td>
+            <td class="wf-ret"><span class="fdot">●</span> 4,020 <small>5.2%</small><span class="wf-tag">plan drive</span></td>
+          </tr>
+          <tr>
+            <td><div class="wf-dept"><span class="wf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14 6-4 4 2 6-5M4 19h16"/></svg></span><span>Highways &amp; PWD<span class="ta">நெடுஞ்சாலை</span></span></div></td>
+            <td class="wf-num">41,200</td><td class="wf-num">36,800</td>
+            <td class="wf-vac"><span class="vbar"><span class="track"><span class="fill" style="width:53%"></span></span><span class="pct">10.7%</span></span></td>
+            <td class="wf-ret">2,140 <small>5.8%</small></td>
+          </tr>
+          <tr>
+            <td><div class="wf-dept"><span class="wf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg></span><span>Other departments (agg.)<span class="ta">பிற துறைகள்</span></span></div></td>
+            <td class="wf-num">4,86,400</td><td class="wf-num">4,29,700</td>
+            <td class="wf-vac"><span class="vbar"><span class="track"><span class="fill low" style="width:44%"></span></span><span class="pct">11.7%</span></span></td>
+            <td class="wf-ret">21,860 <small>5.1%</small></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="wf-foot"><span>Total state workforce <b class="num">≈ 11.5 lakh</b></span><span>Aggregate vacancy <b class="num">11.9%</b></span><span>Retiring &lt; 12 mo <b class="num">45,850</b></span><span style="margin-left:auto"><span class="fdot" style="color:var(--coral)">●</span> flagged = retirement wave needs a recruitment drive now</span></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span class="confidential"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Confidential — for CM &amp; PMO use only</span>
+    <span class="demo">ILLUSTRATIVE DEMO DATA — not official figures</span>
+    <span class="spacer"></span>
+    <span>Concept mockup · v0.2 · Command Centre theme</span>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var elC=document.getElementById('clock'),elDE=document.getElementById('date-en'),elDT=document.getElementById('date-ta'),elG=document.getElementById('greet');
+    var taDays=['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'];
+    function pad(n){return n<10?'0'+n:n}
+    function tick(){var now=new Date(),h=now.getHours(),m=now.getMinutes();
+      elC.textContent=pad(h)+':'+pad(m);
+      try{elDE.textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){}
+      elDT.textContent=taDays[now.getDay()]+'கிழமை';
+      elG.textContent=h<12?'Good morning.':(h<17?'Good afternoon.':'Good evening.');}
+    tick();setInterval(tick,15000);
+  })();
+</script>
+</body>
+</html>
